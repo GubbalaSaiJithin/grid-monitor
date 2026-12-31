@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid Monitor · Germany, 2025</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <strong class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+      <rect width="30" height="30" rx="8" fill="#bef0ca"/>
+      <path d="M4 16h6l3-9 4 16 3-9h6" stroke="#11392f" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+    </svg> Grid Monitor</strong>
+    <div class="meta">2025 <span>/</span> Historical replay</div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1>German grid load</h1>
+      <p>Explore unusual hours in the national electricity demand record.</p>
+    </div>
+    <div class="controls">
+      <label>Expected load
+        <select id="method">
+          <option value="boosted">Gradient boosting</option>
+          <option value="ramp">Weekly ramp</option>
+          <option value="weekly">Previous week</option>
+        </select>
+      </label>
+      <label>2024 error cutoff
+        <select id="level">
+          <option value="0.975">97.5th percentile</option>
+          <option value="0.99" selected>99th percentile</option>
+          <option value="0.995">99.5th percentile</option>
+        </select>
+      </label>
+    </div>
+  </section>
+  <section class="kpis" aria-live="polite">
+    <div><span>Hours flagged</span><strong id="hours"></strong><small id="rate"></small></div>
+    <div><span>Review episodes</span><strong id="count"></strong><small>Consecutive flagged hours</small></div>
+    <div><span>Alert threshold</span><strong id="limit"></strong><small>Absolute error in MWh</small></div>
+    <div><span>Mean absolute error</span><strong id="mae"></strong><small>2025 hourly values in MWh</small></div>
+  </section>
+
+  <div class="explorer">
+    <section class="panel plot">
+      <div class="row plot-head">
+        <h2 id="date"></h2>
+        <div class="controls">
+          <select aria-label="Chart range" id="window">
+            <option value="24">24 hours</option>
+            <option value="72" selected>3 days</option>
+            <option value="168">7 days</option>
+          </select>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i></i>Observed</span><span><i></i>Expected</span>
+        <span><i></i>Alert band</span><span><i></i>Flagged hour</span>
+      </div>
+      <svg id="chart" role="img" aria-label="Observed and expected hourly electricity load in MWh, UTC"></svg>
+      <div class="row readout" id="reading" aria-live="polite"></div>
+      <input id="scrub" type="range" aria-label="Inspect hour within the chart" step="1">
+      <p class="note">Move across the chart or use the slider to inspect each hour. All times are UTC.</p>
+    </section>
+    <section class="panel queue">
+      <div class="row"><h2>Review queue</h2><span id="matches"></span></div>
+      <div class="two">
+        <select id="month" aria-label="Filter by month of episode peak">
+          <option value="">All months</option>
+        </select>
+        <select id="order" aria-label="Sort episodes">
+          <option value="size">Largest error</option>
+          <option value="time">Earliest first</option>
+          <option value="longest">Longest first</option>
+        </select>
+      </div>
+      <div id="events" aria-label="Choose a flagged episode"></div>
+    </section>
+  </div>
+
+  <p class="caption"><b>What counts as an alert?</b> A reading outside the band around expected load.
+    Consecutive alerts form one episode, shown at its largest absolute error. These are review candidates.
+    The source provides no confirmed outage labels.</p>
+
+  <section class="panel stress">
+    <div class="row">
+      <div><div class="eyebrow">Synthetic stress test</div><h2>Which shifts trigger a review?</h2></div>
+      <label>Single-hour change
+        <select id="shock"><option value="1000">±1,000 MWh</option>
+          <option value="3000" selected>±3,000 MWh</option>
+          <option value="5000">±5,000 MWh</option><option value="10000">±10,000 MWh</option>
+        </select>
+      </label>
+    </div>
+    <div id="bars" aria-live="polite"></div>
+    <p id="sample"></p>
+  </section>
+
+  <details class="panel">
+    <summary>How the replay works</summary>
+    <p><b>2023 · Fit.</b> Gradient boosting learns the hourly pattern using Berlin calendar
+      features and past observations. The weekly ramp adds the change seen at the same hour
+      168 hours earlier to the last observed load. The previous-week method repeats the reading 168 hours ago.</p>
+    <p><b>2024 · Calibrate.</b> Each model uses its own selected percentile of absolute hourly errors.
+      Lowering the percentile narrows the band, generally increasing review workload.</p>
+    <p><b>2025 · Replay.</b> The model and threshold stay fixed as new observed values enter the history.
+      Calendar effects, demand changes, model errors and data issues can all cause flags.
+      The archive may include revisions, so this is a retrospective experiment.</p>
+  </details>
+</main>
+<footer class="wrap">Adapted hourly grid-load data from
+  <a href="https://www.smard.de/en/datennutzung">Bundesnetzagentur | SMARD.de</a>
+  · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Germany, 2023–2025
+</footer>
+<script>const data = /*DATA*/null;</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
