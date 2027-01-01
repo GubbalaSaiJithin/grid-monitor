@@ -4,7 +4,11 @@ How many alerts would an analyst need to review to catch a sudden change in Germ
 
 The gradient-boosted model flagged **104 of 8,760 hours**, forming **65 review episodes**. Almost half of those hours fell in January. The chart opens on the largest error so you can inspect what happened.
 
-[Download the standalone dashboard](docs/index.html) using GitHub’s download button and open it in a browser. The file works offline. Try changing the cutoff, selecting an episode and scrubbing across the morning peak.
+[Open the dashboard](https://gubbalasaijithin.github.io/grid-report.html) · [Compare monthly alerts](https://gubbalasaijithin.github.io/#grid-monitor) · [Portfolio](https://gubbalasaijithin.github.io/)
+
+Start with 8 January. At 05:00 UTC, demand exceeded the forecast by 5,845 MWh. The dashboard groups six consecutive alerts into one period for review. Try changing the cutoff to see how the workload changes.
+
+For offline use, [download the standalone dashboard](docs/index.html) using GitHub’s download button and open the file in a browser.
 
 ![Grid Monitor showing the 8 January peak, six consecutive alerts and the review queue](docs/preview.png)
 
